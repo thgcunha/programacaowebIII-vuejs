@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo simples de produtos com busca e contador de carrinho em Vue.js.">
+    <title>Catálogo de Produtos | Vue.js</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+          <h1>Catálogo de Produtos</h1>
+          <p class="contador" aria-live="polite">Itens no carrinho: {{ itensNoCarrinho }}</p>
+        </div>
+      </header>
+
+      <main class="container">
+        <div class="busca">
+          <label for="busca-produto">Buscar produto pelo nome</label>
+          <input id="busca-produto" type="search" v-model="busca" placeholder="Digite o nome de um produto">
+        </div>
+
+        <section aria-labelledby="titulo-produtos">
+          <h2 id="titulo-produtos">Produtos disponíveis</h2>
+          <div class="produtos">
+            <product-card
+              v-for="produto in produtosFiltrados"
+              :key="produto.id"
+              :nome="produto.nome"
+              :preco="produto.preco"
+              :imagem="produto.imagem"
+              @adicionar="adicionarAoCarrinho"
+            ></product-card>
+          </div>
+          <p v-if="produtosFiltrados.length === 0" class="sem-resultados">Nenhum produto encontrado.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="vue.global.prod.js"></script>
+    <script src="product-card.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

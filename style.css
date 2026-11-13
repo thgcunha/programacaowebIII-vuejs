@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7f7;
+  color: #243333;
+  font: 16px/1.5 Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: min(100% - 32px, 1000px);
+  margin: 0 auto;
+}
+
+.cabecalho {
+  background: #245b55;
+  color: white;
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 28px;
+}
+
+.contador {
+  margin-bottom: 0;
+  font-weight: bold;
+}
+
+main {
+  padding: 32px 0 48px;
+}
+
+.busca {
+  margin-bottom: 32px;
+}
+
+.busca label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.busca input {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px;
+  border: 1px solid #a9b8b5;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.produto-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: white;
+  border: 1px solid #d9e1df;
+  border-radius: 8px;
+}
+
+.produto-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #eef2f1;
+  border-radius: 4px;
+}
+
+.produto-card h3 {
+  margin: 16px 0 4px;
+  font-size: 19px;
+}
+
+.preco {
+  margin-bottom: 16px;
+  font-weight: bold;
+  color: #20564f;
+}
+
+.produto-card button {
+  margin-top: auto;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #245b55;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.produto-card button:hover {
+  background: #17413c;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #d99b27;
+  outline-offset: 2px;
+}
+
+.sem-resultados {
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .cabecalho-conteudo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  main {
+    padding-top: 24px;
+  }
+}
