@@ -5,11 +5,11 @@
 **Professor:** Cláudio  
 **Acadêmico:** Thiago Gonçalves Cunha  
 **Turma:** ESN5/2026-2  
-**Data:** 06/11/2026
+**Data:** 18/11/2026
 
 ## Introdução
 
-O catálogo desenvolvido neste trabalho aplica Vue.js 3 a uma situação simples: mostrar produtos, pesquisar pelo nome e atualizar um contador de carrinho. O exercício relaciona HTML e CSS, já estudados na disciplina, com a interação feita em JavaScript.
+O catálogo desenvolvido neste trabalho aplica Vue.js 3 com Vite a uma situação simples: mostrar produtos, pesquisar pelo nome e atualizar um contador de carrinho. O exercício relaciona HTML e CSS, já estudados na disciplina, com a interação feita em JavaScript.
 
 ## 1. Contexto histórico e definição do Vue.js
 
@@ -23,7 +23,7 @@ Uma biblioteca costuma resolver uma parte específica de um problema, deixando o
 
 **Data binding.** É a ligação entre dados e elementos da interface. `{{ itensNoCarrinho }}` apresenta o valor do estado. No campo de busca, `v-model="busca"` mantém o texto digitado ligado à variável `busca`. Já `:nome="produto.nome"` envia dinamicamente o nome de um produto ao componente que o exibirá. São formas de usar os dados no HTML sem repetir valores fixos.
 
-**Componentização.** Um componente reúne uma parte reutilizável da interface. O `ProductCard` mostra imagem, nome, preço e botão para cada produto. Ele recebe essas informações por *props*. Quando o botão é clicado, emite o evento `adicionar`; o componente pai recebe o evento e aumenta o contador. Assim, o card apresenta o produto e o pai controla o estado geral. Uma mudança no card é feita uma vez e aparece em todos os produtos.
+**Componentização.** Um componente reúne uma parte reutilizável da interface. O `ProductCard.vue` mostra imagem, nome, preço e botão para cada produto. Ele recebe essas informações por *props*. Quando o botão é clicado, emite o evento `adicionar`; o componente pai recebe o evento e aumenta o contador. Assim, o card apresenta o produto e o pai controla o estado geral. Uma mudança no card é feita uma vez e aparece em todos os produtos.
 
 **Busca calculada.** A propriedade `computed` `produtosFiltrados` seleciona os produtos cujo nome contém o texto de `busca`. Quando o texto muda, a lista exibida é atualizada. O `v-for` cria os cards dessa lista, e o `v-if` mostra uma mensagem caso a pesquisa não encontre produtos.
 
@@ -31,7 +31,7 @@ Uma biblioteca costuma resolver uma parte específica de um problema, deixando o
 
 O Vue é uma tecnologia madura, mantida ativamente e com documentação oficial ampla. Para quem já conhece HTML e JavaScript, sua sintaxe tende a facilitar o aprendizado. Componentes reduzem repetição, favorecem manutenção e podem ser integrados gradualmente a páginas existentes. Em projetos maiores, o ecossistema oferece recursos adicionais, mas não é necessário adotá-los neste exercício.
 
-Por outro lado, usar Vue não dispensa conhecer JavaScript, eventos e organização de estado. Uma aplicação grande exige decisões sobre estrutura, ferramentas e dependências, o que aumenta a complexidade. A distribuição global usada neste catálogo é simples e não precisa de compilação, mas arquivos `.vue` exigem uma etapa de construção. Se o Vue for carregado por CDN, a página dependerá de internet; aqui foi incluída uma cópia local.
+Por outro lado, usar Vue não dispensa conhecer JavaScript, eventos e organização de estado. Uma aplicação grande exige decisões sobre estrutura, ferramentas e dependências, o que aumenta a complexidade. Nesta versão, o Vite compila os arquivos `.vue` e facilita a execução local, mas exige Node.js e instalação de pacotes. Uma versão por CDN dispensaria essa etapa, porém não usaria diretamente componentes `.vue`.
 
 O Vue é adequado quando uma interface precisa reagir a ações e repetir elementos com dados diferentes, como neste catálogo. Para uma página sem interação, HTML e CSS podem ser suficientes.
 
@@ -57,4 +57,4 @@ O catálogo mostra a relação entre os conceitos estudados: *props* levam dados
 - VUE.JS. *Computed Properties*. https://vuejs.org/guide/essentials/computed.html
 - VUE.JS. *Frequently Asked Questions*. https://vuejs.org/about/faq.html
 
-Todos os endereços acima foram consultados em 06/11/2026.
+Todos os endereços acima foram consultados em 06/11/2026 e revisados em 18/11/2026.

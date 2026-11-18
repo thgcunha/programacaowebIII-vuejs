@@ -4,9 +4,9 @@
 
 body {
   margin: 0;
-  background: #f5f7f7;
-  color: #243333;
-  font: 16px/1.5 Arial, Helvetica, sans-serif;
+  background: #f4f4f9;
+  color: #333;
+  font: 16px/1.5 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .container {

@@ -1,35 +1,39 @@
 # Catálogo de Produtos com Vue.js 3
 
-Projeto da disciplina **Programação Web I**. A aplicação mostra quatro produtos, filtra a lista pelo nome e atualiza um contador de itens no carrinho sem recarregar a página.
+Projeto da disciplina **Programação Web I**. A aplicação exibe cinco produtos, filtra pelo nome e atualiza o contador do carrinho sem recarregar a página.
 
 ## Tecnologias
 
+- Vue.js 3 com componentes `.vue`
+- Vite 6, compatível com Node.js 18, 20 ou 22 e versões posteriores
 - HTML5 e CSS3
-- Vue.js 3 na distribuição global, sem Vite ou compilação
-- JavaScript sem ferramentas de compilação
 
 ## Como executar
 
-1. Abra `index.html` em um navegador atual.
-2. Digite no campo de busca e clique em **Adicionar ao Carrinho** para testar.
+No terminal, dentro desta pasta `p2`:
 
-Não é necessário instalar pacotes, iniciar um servidor ou estar conectado à internet. `vue.global.prod.js` é uma cópia local da distribuição oficial do Vue 3.5.22, que também pode ser carregada por CDN. Sua licença está em `LICENSE-VUE.txt`. O carrinho deste exercício é somente um **contador**; o enunciado não pede compra ou pagamento.
+```bash
+npm install
+npm run dev
+```
 
-## Organização dos arquivos
+Abra o endereço informado pelo Vite, normalmente `http://localhost:5173/`. Digite **mouse** na busca e clique em **Adicionar ao Carrinho** para ver o contador mudar. Para conferir a versão de produção, execute `npm run build`.
 
-O esquema de pastas do enunciado é uma **sugestão para projetos com Vite**. Como o trabalho também permite usar Vue sem Vite, este projeto mantém os arquivos diretamente na pasta principal: `index.html` contém a interface, `app.js` guarda os dados e a busca, e `product-card.js` é o componente equivalente ao `ProductCard.vue`. Por isso, `src/`, `main.js` e `package.json` não são necessários aqui.
+O carrinho deste exercício é somente um contador; não há finalização de compra. `node_modules/` e `dist/` são gerados automaticamente e não são enviados ao GitHub.
 
-## Onde estão os conceitos pedidos
+## Organização e conceitos
 
-| Conceito | Arquivo | Como funciona |
-| --- | --- | --- |
-| Componente reutilizável e props | `product-card.js` | O card recebe nome, preço e imagem. |
-| Evento do filho para o pai | `product-card.js` e `index.html` | O botão emite `adicionar`; o componente principal escuta. |
-| Estado reativo do carrinho | `app.js` | `itensNoCarrinho` aumenta a cada evento recebido. |
-| Busca com `v-model` | `index.html` | O texto digitado atualiza a variável `busca`. |
-| Filtro com `computed` | `app.js` | `produtosFiltrados` calcula a lista exibida. |
-| Layout responsivo | `style.css` | A grade se adapta e o cabeçalho muda em telas pequenas. |
+A pasta `p2` é a raiz do projeto Vite e do repositório Git, sem criar outra pasta `catalogo-produtos` dentro dela.
 
-As fotos estão salvas na pasta `imagens/`, então o catálogo funciona sem carregar imagens da internet. Elas foram obtidas do Wikimedia Commons sob licença [CC0](https://creativecommons.org/publicdomain/zero/1.0/): [caderno](https://commons.wikimedia.org/wiki/File:A_notebook.jpg), [caneca](https://commons.wikimedia.org/wiki/File:Coffee_in_a_mug.jpg), [luminária](https://commons.wikimedia.org/wiki/File:Black_desk_lamp.jpg) e [fone](https://commons.wikimedia.org/wiki/File:Audio-Technica_Headphones_(Custom_Earpads).jpg).
+| Arquivo | Função |
+| --- | --- |
+| `index.html` | Contém o elemento `#app` onde o Vue é montado. |
+| `src/main.js` | Importa o CSS e inicia o componente principal. |
+| `src/App.vue` | Guarda os produtos e o contador, usa `v-model` na busca e `computed` para filtrar a lista. |
+| `src/components/ProductCard.vue` | Recebe nome, preço e imagem por props; emite `adicionar` ao clicar no botão. |
+| `src/style.css` | Define os estilos globais e o layout responsivo. |
+| `public/imagens/` | Guarda as fotos locais dos produtos. |
 
-A pesquisa teórica permanece na pasta local em `Thiago_Goncalves_Cunha_VueJS.pdf`; `pesquisa.md` é a versão editável. Os PDFs são ignorados pelo Git porque o enunciado pede o documento teórico como entrega separada do repositório do código. Como a apostila da disciplina não foi disponibilizada, a pesquisa usa a [documentação oficial do Vue.js](https://vuejs.org/guide/introduction.html).
+As fotos de [caderno](https://commons.wikimedia.org/wiki/File:A_notebook.jpg), [luminária](https://commons.wikimedia.org/wiki/File:Black_desk_lamp.jpg), [fone](https://commons.wikimedia.org/wiki/File:Audio-Technica_Headphones_(Custom_Earpads).jpg) e [mouse](https://commons.wikimedia.org/wiki/File:ComputerMouseCloseup.jpg) vieram do Wikimedia Commons, sob licença [CC0](https://creativecommons.org/publicdomain/zero/1.0/). A imagem da caneca já estava no projeto anterior e foi preservada na migração; sua origem não está documentada.
+
+A pesquisa teórica está nesta pasta em `Thiago_Goncalves_Cunha_VueJS.pdf`, com fonte editável em `pesquisa.md`. O PDF é entregue separadamente e fica fora do Git por causa do `.gitignore`. Como a apostila da disciplina não foi disponibilizada, a pesquisa usa a [documentação oficial do Vue.js](https://vuejs.org/guide/introduction.html).
