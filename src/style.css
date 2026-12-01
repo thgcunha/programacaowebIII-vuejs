@@ -41,8 +41,88 @@ h1 {
   font-weight: bold;
 }
 
+.saudacao {
+  margin: 4px 0 0;
+}
+
+.cabecalho-acoes {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.botao-sair {
+  padding: 8px 16px;
+  border: 1px solid white;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.botao-sair:hover {
+  background: #17413c;
+}
+
 main {
   padding: 32px 0 48px;
+}
+
+.login-area {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.login-card {
+  width: min(100%, 400px);
+  padding: 32px;
+  border: 1px solid #d9e1df;
+  border-radius: 8px;
+  background: white;
+}
+
+.login-card h1 {
+  margin-bottom: 24px;
+  color: #245b55;
+  font-size: 24px;
+}
+
+.login-card label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.login-card input {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 11px;
+  border: 1px solid #a9b8b5;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 11px;
+  border: 0;
+  border-radius: 6px;
+  background: #245b55;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #17413c;
+}
+
+.mensagem-erro {
+  color: #a32121;
 }
 
 .busca {
@@ -128,6 +208,10 @@ button:focus-visible, input:focus-visible {
   .cabecalho-conteudo {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .cabecalho-acoes {
+    flex-wrap: wrap;
   }
 
   h1 {
